@@ -1,5 +1,4 @@
 import matplotlib
-
 matplotlib.use("Agg")
 
 import cv2
@@ -16,20 +15,29 @@ def figure_to_image(fig):
 
 
 def rgb_histogram_stages(img):
+
     image = np.array(img.convert("RGB"))
 
     fig = plt.figure(figsize=(8, 4))
+
     for i, col in enumerate(('r', 'g', 'b')):
         h = cv2.calcHist([image], [i], None, [256], [0, 256])
         plt.plot(h, color=col)
+
     plt.title('calcHist (color)')
-    stages = [("calcHist for the R, G, B channels, plotted together", figure_to_image(fig))]
+
+    stages = [("calcHist (color)", figure_to_image(fig))]
 
     for i, color in enumerate(('red', 'green', 'blue')):
+
         hist = cv2.calcHist([image], [i], None, [256], [0, 256])
+
         fig = plt.figure(figsize=(8, 4))
+
         plt.bar(range(256), hist.flatten(), color=color)
+
         plt.title(color.capitalize() + " channel")
-        stages.append((f"{color.capitalize()} channel:  plt.bar(range(256), hist.flatten(), color = '{color}')",
-                       figure_to_image(fig)))
+
+        stages.append((color.capitalize() + " channel", figure_to_image(fig)))
+
     return stages

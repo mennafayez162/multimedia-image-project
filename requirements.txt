@@ -1,0 +1,4 @@
+pillow>=9.1
+numpy
+opencv-python
+matplotlib
